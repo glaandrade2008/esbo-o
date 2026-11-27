@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1>Alterar data do agendamento</h1>
+        <%- include('../partials/erros') %>
+
+        <p><strong>Pet:</strong> <%= agendamento.pet_nome %><br>
+           <strong>Tutor:</strong> <%= agendamento.tutor_nome %></p>
+
+        <form action="/agendamentos/editar/<%= agendamento.id_agendamento %>" method="post">
+            <div class="form-group mb-3">
+                <label for="data"> Nova data: </label>
+                <input type="date" name="data" id="data" class="form-control" min="<%= dataMinima %>" value="<%= data %>" required>
+            </div>
+
+            <button type="submit" class="btn-solid theme-success">Salvar</button>
+            <a class="btn-subtle theme-danger" href="/agendamentos">Cancelar</a>
+        </form>
+    </main>
+
+<%- include('../partials/footer') %>

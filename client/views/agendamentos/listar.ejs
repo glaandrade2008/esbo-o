@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+    <main class="container-fluid my-2 flex-grow-1">
+        <h1 class="text-center">Agendamentos</h1>
+
+        <a class="btn-solid theme-accent" href="/agendamentos/cadastrar">+ Novo agendamento</a>
+
+        <div class="table-responsive">
+            <table class="table mt-3 table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col" rowspan="2">Data</th>
+                        <th scope="col" rowspan="2">Nº</th>
+                        <th scope="colgroup" colspan="5">Tutor</th>
+                        <th scope="colgroup" colspan="4">Pet</th>
+                        <th scope="col" rowspan="2">Ações</th>
+                    </tr>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">CPF</th>
+                        <th scope="col">Telefone</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Espécie</th>
+                        <th scope="col">Idade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% listaAgendamentos.forEach((a) => { %>
+                        <tr>
+                            <td><%= formatarData(a.dt_agendamento) %></td>
+                            <td><%= a.id_agendamento %></td>
+                            <td><%= a.id_tutor %></td>
+                            <td><%= a.tutor_nome %></td>
+                            <td><%= mascararCpf(a.tutor_cpf) %></td>
+                            <td><%= formatarTelefone(a.tutor_telefone) %></td>
+                            <td><%= a.tutor_email %></td>
+                            <td><%= a.id_pet %></td>
+                            <td><%= a.pet_nome %></td>
+                            <td><%= a.especie %></td>
+                            <td><%= a.idade %></td>
+                            <td><a class="btn-solid theme-warning" href="/agendamentos/editar/<%= a.id_agendamento %>">Alterar data</a></td>
+                        </tr>
+                    <% }) %>
+                    <% if (!listaAgendamentos.length) { %>
+                        <tr><td colspan="12">Nenhum agendamento cadastrado.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<%- include('../partials/footer') %>

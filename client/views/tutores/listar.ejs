@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center">Tutores</h1>
+
+        <a class="btn-solid theme-accent" href="/tutores/cadastrar">+ Novo tutor</a>
+
+        <!-- BUSCA: O TERMO É ENVIADO PELA URL (/tutores?busca=termo) -->
+        <form action="/tutores" method="get" class="d-flex flex-wrap gap-3 mt-3">
+            <input type="search" name="busca" class="form-control w-auto" value="<%= busca %>"
+                   placeholder="Nome, CPF, telefone ou e-mail">
+            <button type="submit" class="btn-solid theme-accent">Buscar</button>
+            <% if (busca) { %>
+                <a class="btn-subtle theme-accent" href="/tutores">Limpar</a>
+            <% } %>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table mt-3 table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">CPF</th>
+                        <th scope="col">Telefone</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% listaTutores.forEach((t) => { %>
+                        <tr>
+                            <td><%= t.id_tutor %></td>
+                            <td><%= t.nome %></td>
+                            <td><%= mascararCpf(t.cpf) %></td>
+                            <td><%= formatarTelefone(t.telefone) %></td>
+                            <td><%= t.email %></td>
+                            <td><a class="btn-solid theme-warning" href="/tutores/editar/<%= t.id_tutor %>">Editar</a></td>
+                        </tr>
+                    <% }) %>
+                    <% if (!listaTutores.length) { %>
+                        <tr><td colspan="6">Nenhum tutor encontrado.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<%- include('../partials/footer') %>
